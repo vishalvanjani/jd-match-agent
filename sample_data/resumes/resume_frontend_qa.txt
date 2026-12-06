@@ -1,0 +1,15 @@
+SAMPLE CANDIDATE
+Frontend and testing resume
+
+Skills
+TypeScript, JavaScript, React, Node, Express, Prisma, SQLite, Jest, Playwright, GitHub Actions
+
+Project: Dealership Ledger
+Built the web frontend in TypeScript and React. Wrote the backend in Node and Express with Prisma as the ORM.
+
+Wrote automated tests with Jest for the API and Playwright for the main user flows. Set up a CI pipeline with GitHub Actions that runs the tests on every pull request.
+
+Filed clear bug reports with steps to reproduce for each failing flow.
+
+Education
+B.Tech in Computer Science, 2027

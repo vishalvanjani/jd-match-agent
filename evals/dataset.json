@@ -1,0 +1,161 @@
+{
+  "note": "Ground-truth retrieval, ranking, and requirement-status labels for sample_data/.",
+  "ranking": [
+    {
+      "job": "backend_intern.txt",
+      "best_resume": "resume_backend.txt"
+    },
+    {
+      "job": "ai_evals_intern.txt",
+      "best_resume": "resume_ml.txt"
+    },
+    {
+      "job": "qa_automation_intern.txt",
+      "best_resume": "resume_frontend_qa.txt"
+    }
+  ],
+  "retrieval": [
+    {
+      "resume": "resume_backend.txt",
+      "query": "PostgreSQL and SQL, including schema design and indexes",
+      "expect": "PostgreSQL schema with indexes"
+    },
+    {
+      "resume": "resume_backend.txt",
+      "query": "Docker for local development and deployment",
+      "expect": "docker compose"
+    },
+    {
+      "resume": "resume_backend.txt",
+      "query": "Experience with concurrency or transactions",
+      "expect": "row locks"
+    },
+    {
+      "resume": "resume_backend.txt",
+      "query": "REST API design with input validation and error handling",
+      "expect": "request validation"
+    },
+    {
+      "resume": "resume_ml.txt",
+      "query": "Machine learning fundamentals: precision, recall, ROC AUC and baselines",
+      "expect": "logistic regression baseline"
+    },
+    {
+      "resume": "resume_ml.txt",
+      "query": "Writing an eval harness with a labelled dataset and clear metrics",
+      "expect": "eval harness"
+    },
+    {
+      "resume": "resume_ml.txt",
+      "query": "Feature attribution or model explainability",
+      "expect": "feature attribution"
+    },
+    {
+      "resume": "resume_frontend_qa.txt",
+      "query": "Automated tests with Jest or Playwright",
+      "expect": "Playwright for the main user flows"
+    },
+    {
+      "resume": "resume_frontend_qa.txt",
+      "query": "CI pipeline with GitHub Actions",
+      "expect": "CI pipeline with GitHub Actions"
+    },
+    {
+      "resume": "resume_frontend_qa.txt",
+      "query": "Writing clear bug reports",
+      "expect": "steps to reproduce"
+    },
+    {
+      "resume": "resume_backend.txt",
+      "query": "Preventing race conditions when two requests arrive together",
+      "expect": "row locks",
+      "paraphrase": true
+    },
+    {
+      "resume": "resume_backend.txt",
+      "query": "Containerised services",
+      "expect": "docker compose",
+      "paraphrase": true
+    },
+    {
+      "resume": "resume_ml.txt",
+      "query": "Compared model quality against a simple reference model",
+      "expect": "logistic regression baseline",
+      "paraphrase": true
+    },
+    {
+      "resume": "resume_ml.txt",
+      "query": "Explaining why the model made each prediction",
+      "expect": "feature attribution",
+      "paraphrase": true
+    },
+    {
+      "resume": "resume_frontend_qa.txt",
+      "query": "Continuous integration that checks every change",
+      "expect": "CI pipeline with GitHub Actions",
+      "paraphrase": true
+    },
+    {
+      "resume": "resume_frontend_qa.txt",
+      "query": "End-to-end browser checks",
+      "expect": "Playwright for the main user flows",
+      "paraphrase": true
+    }
+  ],
+  "status": [
+    {
+      "job": "backend_intern.txt",
+      "resume": "resume_backend.txt",
+      "requirement_contains": "Docker",
+      "expect": "met"
+    },
+    {
+      "job": "backend_intern.txt",
+      "resume": "resume_backend.txt",
+      "requirement_contains": "LLM or RAG",
+      "expect": "missing"
+    },
+    {
+      "job": "backend_intern.txt",
+      "resume": "resume_ml.txt",
+      "requirement_contains": "Docker",
+      "expect": "missing"
+    },
+    {
+      "job": "ai_evals_intern.txt",
+      "resume": "resume_ml.txt",
+      "requirement_contains": "precision, recall",
+      "expect": "met"
+    },
+    {
+      "job": "ai_evals_intern.txt",
+      "resume": "resume_ml.txt",
+      "requirement_contains": "LLM prompting",
+      "expect": "missing"
+    },
+    {
+      "job": "ai_evals_intern.txt",
+      "resume": "resume_frontend_qa.txt",
+      "requirement_contains": "eval harness",
+      "expect": "missing"
+    },
+    {
+      "job": "qa_automation_intern.txt",
+      "resume": "resume_frontend_qa.txt",
+      "requirement_contains": "GitHub Actions",
+      "expect": "met"
+    },
+    {
+      "job": "qa_automation_intern.txt",
+      "resume": "resume_frontend_qa.txt",
+      "requirement_contains": "Accessibility",
+      "expect": "missing"
+    },
+    {
+      "job": "qa_automation_intern.txt",
+      "resume": "resume_backend.txt",
+      "requirement_contains": "TypeScript and React",
+      "expect": "missing"
+    }
+  ]
+}

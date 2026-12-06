@@ -1,0 +1,16 @@
+Software Engineer Intern (Backend)
+Northwind Ledger (fictional company)
+
+About the role
+You will work with two engineers on the service that reconciles payments for small businesses.
+
+Requirements
+- Python backend development with FastAPI or Django
+- PostgreSQL and SQL, including schema design and indexes
+- REST API design with input validation and error handling
+- Docker for local development and deployment
+- Git and code review in a small team
+
+Nice to have
+- Experience with concurrency or transactions in a production-style system
+- Exposure to LLM or RAG features

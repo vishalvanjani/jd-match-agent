@@ -1,0 +1,18 @@
+SAMPLE CANDIDATE
+Backend-focused resume
+
+Skills
+Python, FastAPI, Django, SQL, PostgreSQL, Docker, Git, Linux, REST APIs
+
+Project: Invoice Reconciler
+Built a FastAPI service in Python that matches bank entries to invoices. Designed the PostgreSQL schema with indexes on the lookup columns and wrote the SQL for the matching step.
+
+Exposed a REST API with request validation and structured error handling. Wrote pytest unit tests for the matching rules.
+
+Packaged the service with Docker and docker compose for local development and deployment. Used Git with pull requests and code review in a team of three.
+
+Project: Seat Booking
+Handled concurrency with database transactions and row locks so two users cannot book the same seat.
+
+Education
+B.Tech in Computer Science, 2027

@@ -1,0 +1,16 @@
+Engineering Intern: Testing and Automation
+Lanternfield (fictional company)
+
+About the role
+You will own the automated test suite for our web app.
+
+Requirements
+- TypeScript and React for a web frontend
+- Automated tests with Jest or Playwright
+- CI pipeline with GitHub Actions
+- Node and Express for small backend changes
+- Writing clear bug reports
+
+Nice to have
+- Prisma or another ORM
+- Accessibility checks

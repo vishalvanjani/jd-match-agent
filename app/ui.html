@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JD Match</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+  :root { --type:"Courier Prime", "Courier New", ui-monospace, monospace; --body:"Inter Tight", system-ui, "Segoe UI", sans-serif; --paper:#f2e8d5; --ink:#1a1814; --muted:#5a5244; --rule:#d8cab0; --signal:#b3301a; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font:16px/1.55 var(--body); color:var(--ink); background:var(--paper); }
+  a { color:var(--ink); } a:hover { color:var(--signal); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 40px; }
+  header.wrap { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; padding-top:32px; }
+  .brand { font-family:var(--type); font-weight:700; letter-spacing:-0.01em; }
+  nav { display:flex; gap:28px; font-family:var(--type); font-size:15px; }
+  nav a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; border-bottom:2px solid transparent; }
+  nav a.on { border-bottom-color:var(--ink); }
+  .label { margin:0 0 16px; font-family:var(--type); font-size:13px; font-weight:400; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  section.block { padding-top:72px; }
+  .cols { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:64px; }
+  @media (max-width:760px) { .cols { grid-template-columns:1fr; gap:48px; } .wrap { padding:0 20px; } .score { font-size:140px !important; } }
+  label.f { display:block; font-family:var(--type); font-size:14px; color:var(--muted); margin:16px 0 4px; }
+  input[type=text], textarea, select { width:100%; padding:10px 0; border:0; border-bottom:1px solid var(--ink); border-radius:0; background:transparent; color:var(--ink); font:inherit; }
+  textarea { min-height:120px; resize:vertical; border:1px solid var(--ink); padding:10px 12px; }
+  input[type=file] { width:100%; font:inherit; color:var(--muted); padding:10px 0; }
+  input[type=file]::file-selector-button { min-height:44px; margin-right:14px; padding:0 18px; border:1px solid var(--ink); border-radius:0; background:transparent; color:var(--ink); font:inherit; font-family:var(--type); cursor:pointer; }
+  button.btn { font-family:var(--type) !important; min-height:44px; margin-top:20px; padding:0 22px; border:1px solid var(--ink); border-radius:0; background:var(--ink); color:var(--paper); font:inherit; font-weight:700; cursor:pointer; }
+  button.btn.ghost { background:transparent; color:var(--ink); }
+  button.btn:disabled { opacity:.45; cursor:default; }
+  :focus-visible { outline:2px solid var(--signal); outline-offset:3px; }
+  .rows > * { display:flex; gap:14px; align-items:baseline; justify-content:space-between; padding:13px 0; border-top:1px solid var(--rule); }
+  .rows > *:first-child { border-top-color:var(--ink); }
+  .rows > *:last-child { border-bottom:1px solid var(--ink); }
+  .rows .empty { color:var(--muted); }
+  .runbar { display:flex; flex-wrap:wrap; gap:24px; align-items:flex-end; margin-top:56px; }
+  .runbar > div { flex:1 1 320px; min-width:0; }
+  .runbar .btn { margin-top:0; }
+  #status { min-height:24px; margin:16px 0 0; font-size:15px; color:var(--muted); }
+  #status.err { color:var(--signal); font-weight:600; }
+  .hero { display:flex; flex-wrap:wrap; gap:40px; align-items:flex-end; margin-bottom:72px; }
+  .score { font-family:var(--type); font-size:184px; font-weight:700; line-height:.8; letter-spacing:-.04em; }
+  .hero h1 { font-family:var(--type); margin:0 0 8px; font-size:28px; font-weight:700; letter-spacing:-.01em; line-height:1.2; overflow-wrap:anywhere; }
+  .hero p { margin:0; color:var(--muted); }
+  .gap { color:var(--signal); font-weight:600; }
+  .req { display:block !important; }
+  .req .line { display:flex; gap:14px; align-items:baseline; }
+  .dot { flex:0 0 8px; height:8px; border-radius:50%; background:var(--ink); }
+  .dot.partial { background:transparent; border:2px solid var(--ink); }
+  .dot.missing { background:transparent; border:2px solid var(--signal); }
+  .req .text { flex:1; min-width:0; }
+  .req.missing .text { color:var(--signal); font-weight:600; }
+  .req .pri { color:var(--muted); font-weight:400; }
+  .req .ev { display:none; margin:8px 0 2px 22px; padding-left:12px; border-left:1px solid var(--ink); font-size:14px; color:var(--muted); }
+  body.show-ev .req .ev { display:block; }
+  button.link { min-height:44px; padding:0; border:0; background:none; color:var(--ink); font:inherit; font-size:15px; text-decoration:underline; cursor:pointer; }
+  button.link:hover { color:var(--signal); }
+  button.pick { width:100%; min-height:44px; border:0; background:none; color:var(--ink); font:inherit; text-align:left; cursor:pointer; padding:13px 0; }
+  button.pick:hover { color:var(--signal); }
+  .next p { margin:0 0 14px; }
+  .kw { font-family:var(--type); color:var(--signal); font-weight:700; }
+  .num { font-family:var(--type); }
+  #meta { font-family:var(--type); }
+  footer.wrap { font-family:var(--type); padding-top:72px; padding-bottom:48px; font-size:14px; color:var(--muted); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <span class="brand">JD Match</span>
+  <nav aria-label="Sections">
+    <a href="#resumes">Resumes</a>
+    <a href="#job">Job</a>
+    <a href="#result" id="nav-result">Result</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="block cols" aria-label="Inputs">
+    <div id="resumes">
+      <h2 class="label">Resumes</h2>
+      <label class="f" for="file">PDF, DOCX, TXT or MD</label>
+      <input id="file" type="file" accept=".pdf,.docx,.txt,.md" multiple>
+      <button class="btn ghost" id="upload">Upload</button>
+      <div class="rows" id="resume-list" style="margin-top:28px"></div>
+    </div>
+    <div id="job">
+      <h2 class="label">Job</h2>
+      <label class="f" for="title">Role title</label>
+      <input id="title" type="text" autocomplete="off">
+      <label class="f" for="company">Company</label>
+      <input id="company" type="text" autocomplete="off">
+      <label class="f" for="jd">Job description</label>
+      <textarea id="jd"></textarea>
+      <button class="btn ghost" id="addjob">Add job</button>
+    </div>
+  </section>
+
+  <div class="runbar">
+    <div>
+      <label class="f" for="jobsel" style="margin-top:0">Match against</label>
+      <select id="jobsel"></select>
+    </div>
+    <button class="btn" id="run">Rank resumes</button>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <section class="block" id="result" hidden>
+    <p id="meta" style="margin:0 0 20px; font-size:15px; color:var(--muted)"></p>
+    <div class="hero">
+      <div class="score" id="score"></div>
+      <div style="flex:1 1 320px; min-width:0; padding-bottom:6px">
+        <h1 id="headline"></h1>
+        <p id="summary"></p>
+      </div>
+    </div>
+    <div class="cols">
+      <div style="min-width:0">
+        <h2 class="label">Requirements</h2>
+        <div class="rows" id="reqs"></div>
+        <button class="link" id="toggle-ev" aria-pressed="false">Show the resume text behind each one</button>
+      </div>
+      <div style="min-width:0; display:flex; flex-direction:column; gap:48px">
+        <div class="next">
+          <h2 class="label">Next</h2>
+          <div id="edits"></div>
+          <p id="missing" style="margin:0"></p>
+        </div>
+        <div>
+          <h2 class="label" id="others-label">Other resumes</h2>
+          <div class="rows" id="others"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap"><span id="health"></span></footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let ranked = null;
+
+async function api(path, opts) {
+  const res = await fetch(path, opts);
+  if (res.status === 204) return null;
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(typeof body.detail === "string" ? body.detail : "Request failed (" + res.status + ")");
+  return body;
+}
+const post = (path, data) => api(path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)});
+
+function say(text, isError) { $("status").textContent = text; $("status").className = isError ? "err" : ""; }
+
+async function refresh() {
+  const [h, resumes, jobs] = await Promise.all([api("/health"), api("/resumes"), api("/jobs")]);
+  $("health").textContent = "Model: " + (h.llm_provider === "fake" ? "offline (rule-based)" : h.llm_provider) + " · Store: " + h.store;
+  $("resume-list").innerHTML = resumes.length
+    ? resumes.map((r) => "<div><span>" + esc(r.name) + "</span></div>").join("")
+    : '<div class="empty"><span>No resumes yet</span></div>';
+  $("jobsel").innerHTML = jobs.length
+    ? jobs.map((j) => '<option value="' + esc(j.id) + '">' + esc(j.name) + "</option>").join("")
+    : '<option value="">No jobs yet</option>';
+}
+
+async function guarded(button, working, fn) {
+  button.disabled = true; say(working);
+  try { await fn(); say(""); } catch (e) { say(e.message, true); }
+  button.disabled = false;
+}
+
+function show(index) {
+  const r = ranked.results[index];
+  const gaps = r.requirements.filter((q) => q.status !== "met").length;
+  $("meta").textContent = ranked.job_name;
+  $("score").textContent = Math.round(r.score);
+  $("headline").textContent = (index === 0 ? "Send " : "") + r.resume_name;
+  $("summary").innerHTML = esc(r.must_met.replace("/", " of ")) + " must-haves. " + esc(r.nice_met.replace("/", " of ")) + " nice-to-haves. "
+    + (gaps ? '<span class="gap">' + gaps + (gaps === 1 ? " gap." : " gaps.") + "</span>" : "No gaps.");
+  $("reqs").innerHTML = r.requirements.map((q) => {
+    const note = q.status === "missing" ? " · not found" : q.status === "partial" ? " · partly shown" : "";
+    const pri = q.priority === "nice" ? ' <span class="pri">· nice to have</span>' : "";
+    const top = q.evidence[0];
+    const quote = q.status !== "missing" ? (q.quote || (top && top.quote) || "") : "";
+    const ev = quote
+      ? "\u201C" + esc(quote) + "\u201D" + (q.status === "partial" ? "<br>" + esc(q.reason) : "")
+      : esc(q.reason);
+    return '<div class="req ' + q.status + '"><div class="line"><span class="dot ' + q.status + '"></span><span class="text">'
+      + esc(q.text) + esc(note) + pri + '</span></div><div class="ev">' + ev + "</div></div>";
+  }).join("");
+  $("edits").innerHTML = r.suggested_edits.map((e) => "<p>" + esc(e) + "</p>").join("");
+  $("missing").innerHTML = r.missing_keywords.length
+    ? 'Missing keywords: <span class="kw">' + esc(r.missing_keywords.slice(0, 12).join(", ")) + "</span>"
+      + (r.missing_keywords.length > 12 ? " and " + (r.missing_keywords.length - 12) + " more" : "")
+    : "";
+  const others = ranked.results.map((x, i) => ({x, i})).filter((o) => o.i !== index);
+  $("others-label").hidden = $("others").hidden = !others.length;
+  $("others").innerHTML = others.map((o) =>
+    '<div style="padding:0"><button class="pick" data-i="' + o.i + '"><span style="display:flex; justify-content:space-between; gap:16px"><span>'
+    + esc(o.x.resume_name) + '</span><span class="num" style="color:var(--muted)">' + o.x.score + "</span></span></button></div>").join("");
+  for (const b of $("others").querySelectorAll("button.pick")) b.onclick = () => show(Number(b.dataset.i));
+  $("result").hidden = false;
+  $("nav-result").classList.add("on");
+}
+
+$("upload").onclick = () => guarded($("upload"), "Uploading…", async () => {
+  if (!$("file").files.length) throw new Error("Choose at least one file first.");
+  for (const f of $("file").files) { const fd = new FormData(); fd.append("file", f); await api("/resumes", {method:"POST", body:fd}); }
+  $("file").value = ""; await refresh();
+});
+$("addjob").onclick = () => guarded($("addjob"), "Adding the job…", async () => {
+  await post("/jobs", {title:$("title").value, company:$("company").value, text:$("jd").value});
+  $("title").value = $("company").value = $("jd").value = ""; await refresh();
+});
+$("run").onclick = () => guarded($("run"), "Reading the job and checking each resume. This can take a minute per resume…", async () => {
+  if (!$("jobsel").value) throw new Error("Add a job first.");
+  const data = await post("/match", {job_id:$("jobsel").value});
+  if (!data.results.length) throw new Error("Add at least one resume first.");
+  ranked = data; show(0);
+  $("result").scrollIntoView({behavior:"smooth"});
+});
+$("toggle-ev").onclick = () => {
+  const on = document.body.classList.toggle("show-ev");
+  $("toggle-ev").setAttribute("aria-pressed", String(on));
+  $("toggle-ev").textContent = on ? "Hide the resume text" : "Show the resume text behind each one";
+};
+refresh().catch((e) => say(e.message, true));
+</script>
+</body>
+</html>

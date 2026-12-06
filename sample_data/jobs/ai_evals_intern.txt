@@ -1,0 +1,16 @@
+AI Evaluation Intern
+Parallax Evals (fictional company)
+
+About the role
+We build benchmarks that tell teams whether their language-model features work.
+
+Requirements
+- Python and pandas for data analysis
+- Machine learning fundamentals: precision, recall, ROC AUC and baselines
+- Writing an eval harness with a labelled dataset and clear metrics
+- Experience with LLM prompting or RAG pipelines
+- Clear written reports of results
+
+Nice to have
+- Vector search or embeddings
+- Feature attribution or model explainability

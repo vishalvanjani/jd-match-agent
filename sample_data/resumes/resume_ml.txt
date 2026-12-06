@@ -1,0 +1,16 @@
+SAMPLE CANDIDATE
+Machine-learning-focused resume
+
+Skills
+Python, pandas, NumPy, scikit-learn, XGBoost, Streamlit, SQL
+
+Project: Churn Model
+Trained an XGBoost model on customer data with pandas and scikit-learn. Reported precision, recall and ROC AUC against a logistic regression baseline.
+
+Added per-customer feature attribution so each prediction lists its main drivers. This is the model explainability part of the project.
+
+Project: Forecast Checks
+Wrote an eval harness in Python that runs a labelled dataset through the model and records metrics for every run. Wrote a clear written report of the results for each release.
+
+Education
+B.Tech in Computer Science, 2027
